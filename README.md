@@ -1,72 +1,90 @@
-# AinzLink - Frontend
+<div align="center">
+  <img src="./public/logo.png" alt="AinzLink" width="112" />
 
-## Desenvolvimento local
+  # AinzLink
 
-Use o seguinte `.env`:
+  **Short links with transparent destinations and useful analytics.**
 
-```env
-VITE_API_URL=http://localhost:5001
-VITE_FIREBASE_API_KEY=valor-do-app-web
-VITE_FIREBASE_AUTH_DOMAIN=ainzlink-e0835.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=ainzlink-e0835
-VITE_FIREBASE_APP_ID=valor-do-app-web
-VITE_TURNSTILE_SITE_KEY=chave-publica-do-widget
+  AinzLink is a link-management platform for creating compact addresses, defining smart destinations, sharing custom QR codes, and understanding traffic without retaining visitor IP addresses.
+
+  [Live application](https://ainzlink.com/) · [Backend repository](https://github.com/Brianlucca/ainzlink-backend) · [Portfolio](https://brianlucca.vercel.app/)
+</div>
+
+## The experience
+
+AinzLink is designed around a simple idea: a short link should be convenient without hiding where it leads. Visitors see the destination before continuing, while creators get flexible routing, clear management controls, and practical analytics in a responsive interface.
+
+Links can be created without an account and managed through their private administration access. Signing in with Google adds a cross-device dashboard where owned links, QR codes, status, and combined performance remain available in one place.
+
+## What AinzLink offers today
+
+- **Short and custom links** — Generate a compact random address or choose a memorable alias.
+- **Transparent navigation** — Show the final domain before redirection, giving visitors time to continue, cancel, or report a suspicious destination.
+- **Access controls** — Protect a link with a password, pause it, schedule when it becomes active, or define an expiration date.
+- **Smart routing** — Split traffic between destinations and direct mobile visitors to dedicated iOS or Android experiences.
+- **Private management** — Update destinations and rules, review performance, change QR styling, or remove a link from its management page.
+- **Optional account ownership** — Use Google sign-in to save links to a personal dashboard and manage them across devices.
+- **Privacy-conscious analytics** — Explore daily clicks, browsers, device categories, mobile platforms, countries, and Brazilian regions without exposing or retaining visitor IP addresses in the dashboard model.
+- **Live statistics** — Keep click totals current on the management page through real-time updates.
+- **Custom QR codes** — Choose foreground and background colors, use visual presets, verify contrast, download a branded PNG, or share it directly from supported devices.
+- **Dashboard overview** — Search and filter owned links, compare top performers, inspect geographic reach, and follow moderation state.
+- **Responsive interface** — Create, visit, and manage links comfortably across desktop and mobile screens.
+
+## Transparent by design
+
+The redirect experience is part of the product rather than an invisible technical step. AinzLink presents the destination domain before navigation and handles password requirements, inactive links, scheduled availability, and user reports with dedicated interface states.
+
+This approach keeps short links useful while giving visitors more context and control over where they are going.
+
+## Analytics without raw IP retention
+
+AinzLink turns access events into broad, aggregated insights. Creators can understand when links are opened and which device, browser, platform, country, or region categories are most common, while raw IP addresses are excluded from the retained analytics data.
+
+Charts and maps make these summaries readable at both individual-link and dashboard level.
+
+## Architecture
+
+AinzLink combines a Vite-powered React frontend with an external REST API. The frontend owns navigation, authentication state, forms, redirect states, dashboards, charts, maps, QR rendering, and real-time interface updates.
+
+HTTP access is centralized in a shared API client, while domain services provide a consistent contract for link creation, ownership, analytics, reporting, and management. Firebase Authentication supplies optional Google sign-in, and Socket.IO keeps authorized statistics synchronized with the backend.
+
+## Product structure
+
+```text
+src/
+├── api/             Shared HTTP client and public error handling
+├── components/      Link forms, charts, maps, QR codes, and shared UI
+├── config/          Client-side service configuration
+├── constants/       Reusable geographic and product data
+├── contexts/        Authentication state and session behavior
+├── pages/           Home, redirect, dashboard, and link management
+├── services/        REST and real-time backend contracts
+├── utils/           Date and interface helpers
+├── App.jsx          Product routes
+└── main.jsx         React application bootstrap
 ```
 
-Depois execute `npm install` e `npm run dev`. O Vite abre o frontend em
-`http://localhost:5173`.
+## Technology
 
-O frontend conhece somente a origem do backend. Rotas, query params,
-tratamento de erro e WebSocket ficam centralizados em `src/services` e
-`src/api`, evitando URLs montadas dentro dos componentes.
+- React 19 and React Router
+- Vite
+- Tailwind CSS
+- Axios
+- Firebase Authentication with Google sign-in
+- Socket.IO Client
+- qrcode.react and the Canvas API
+- SVG maps for world and Brazilian regional analytics
+- React Icons
+- Vercel deployment
 
-Para o login Google, ative o provedor em Firebase Authentication e copie
-`apiKey` e `appId` da configuracao do app Web. Essas chaves identificam o
-app cliente e podem ficar no frontend; a service account continua privada
-no backend.
+## Project status
 
-O Turnstile protege a criação de links e o envio de denúncias. Configure
-`ainzlink.com` e `localhost` como hostnames permitidos no widget.
+AinzLink is under active development. Link creation, transparent redirects, password protection, scheduling, smart destinations, account ownership, dashboards, analytics, QR customization, reporting, and real-time statistics are available today.
 
-## Organizacao
+## Current direction
 
-- `config`: leitura e validacao do ambiente.
-- `api`: cliente HTTP e normalizacao de erros.
-- `services`: contrato com API e WebSocket.
-- `pages`: coordenacao das telas.
-- `components`: interface e interacoes locais.
+AinzLink is evolving as a more trustworthy layer for sharing destinations: shorter addresses are the foundation, while transparent redirects, flexible routing, creator insight, and respectful analytics define the experience.
 
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
-![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-
-A sleek, modern, and feature-rich frontend for a powerful URL shortener application. Built with React and styled with Tailwind CSS, this project provides a seamless user experience for creating and managing short links without requiring user accounts.
-
-**[Live Demo](https://ainzlink.com)** &nbsp;&nbsp;·&nbsp;&nbsp; **[Backend Repository](https://github.com/Brianlucca/AinzLink-BackEnd)**
-
----
-
-## ✨ Features
-
-* **Dynamic Shortening:** Create short, random links or custom-named aliases.
-* **Advanced Link Options:**
-    * **Password Protection:** Secure your links with a password.
-    * **Expiration Dates:** Set links to expire automatically on a specific date.
-* **Account-less Management:** Each created link comes with a secret **Admin URL** for managing its settings.
-* **Real-time Statistics:** The Admin Page features a real-time click counter powered by WebSockets.
-* **QR Code Generation:** Instantly generate and view a QR code for any shortened link.
-* **Responsive Design:** A beautiful, responsive layout that works on desktop and mobile, built with Tailwind CSS.
-* **Interactive UI:**
-    * Smart loading states to handle backend server spin-up time.
-    * "Copy to Clipboard" functionality for easy sharing.
-    * Clean, component-based architecture using React Router for navigation.
-
-## 🛠️ Tech Stack
-
-* **Framework:** [React](https://react.dev/) (via Vite)
-* **Language:** JavaScript
-* **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-* **Routing:** [React Router DOM](https://reactrouter.com/)
-* **HTTP Client:** [Axios](https://axios-http.com/)
-* **Real-time Communication:** [Socket.IO Client](https://socket.io/)
-* **QR Code Generation:** [qrcode.react](https://github.com/zpao/qrcode.react)
+<div align="center">
+  Built by <a href="https://brianlucca.vercel.app/">Brian Lucca</a>
+</div>
