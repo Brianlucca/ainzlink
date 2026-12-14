@@ -5,6 +5,9 @@ import { FiGlobe, FiMap } from 'react-icons/fi';
 import { countries } from '../constants/countries';
 
 const countryNames = new Map(countries.map(({ code, name }) => [code, name]));
+const brazilStateNames = new Map(
+  brazilMap.locations.map(({ id, name }) => [id.toUpperCase(), name]),
+);
 
 const colorFor = (value, maximum) => {
   if (!value) return '#171c25';
@@ -89,7 +92,7 @@ export default function GeographicAccessMap({ analytics }) {
         const code = String(region.code || '').toUpperCase();
         if (!code) return;
         values[code] = (values[code] || 0) + region.value;
-        labels[code] = region.name || code;
+        labels[code] = brazilStateNames.get(code) || region.name || code;
       });
     return { brazilValues: values, brazilLabels: labels };
   }, [analytics?.regions]);
